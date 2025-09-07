@@ -1,4 +1,5 @@
 import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import BtcSymbol from "./BtcSymbol";
 
 // (Removed SpinningBox; now rendering a BTC symbol)
@@ -7,7 +8,7 @@ export default function ThreeScene() {
   return (
     <Canvas
       style={{ width: "100%", height: "100%" }}
-      camera={{ position: [3, 0, 5], fov: 50 }}
+      camera={{ position: [3, 1, 6], fov: 50, near: 0.1, far: 100 }}
       shadows
     >
       {/* Background color */}
@@ -36,6 +37,19 @@ export default function ThreeScene() {
       />
       {/* Objects */}
       <BtcSymbol position={[0, 0, 0]} scale={1.1} />
+      {/* Camera controls: rotate (drag), zoom (wheel/pinch), pan (right-drag) */}
+      <OrbitControls
+        enableDamping
+        dampingFactor={0.08}
+        enablePan
+        panSpeed={0.8}
+        enableZoom
+        zoomSpeed={0.8}
+        minDistance={2}
+        maxDistance={12}
+        maxPolarAngle={Math.PI * 0.9}
+        target={[0, 0, 0]}
+      />
       {/* Ground */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
